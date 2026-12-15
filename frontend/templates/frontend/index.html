@@ -1,23 +1,44 @@
-<!DOCTYPE html>
-
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content=""width=device-width, initial-scale">
-        <title>ABC Management</title>
-        {% load static %}
-
-
-        <link rel="stylesheet" type="text/css" href="{% static "css/index.css" %}"/>
-        
-    </head>
-    <body>
-        <div id="main">
-            <div id="app">
-
-            </div>
-        </div>
-
-        <script src="{% static "frontend/main.js" %}"></script>
-    </body>
-</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Management | Inventory</title>
+<style>
+:root { color-scheme: light; color: #172c3a; background: #eef3f3; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; } main { max-width: 67rem; margin: auto; padding: 3em 1.1em; }
+header { margin-bottom: 1.7em; } h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin: .1em 0; line-height: 1.05; }
+h2 { margin: 0 0 .55em; font-size: 1.2em; } p { margin: .3em 0; }
+.badge { color: #175755; font-weight: 750; font-size: .85em; text-transform: uppercase; letter-spacing: .06em; }
+.layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1em; }
+section { background: white; border: 1px solid #d4e0e1; border-radius: .8em; padding: 1.2em; }
+label { font-weight: 650; display: block; margin-top: .55em; }
+input, select, button { font: inherit; max-width: 100%; padding: .46em .65em; border-radius: .35em; box-sizing: border-box; }
+input, select { border: 1px solid #809597; width: 100%; } button { border: 1px solid #12494c; background: #12494c; color: white; cursor: pointer; }
+.search { display: flex; gap: .45em; margin-bottom: 1em; } .search input { min-width: 0; }
+table { width: 100%; border-collapse: collapse; } th, td { padding: .5em; border-bottom: 1px solid #e5edee; text-align: left; }
+.num { text-align: right; white-space: nowrap; } .item-context { color: #486465; font-size: .86em; display: block; }
+.errorlist { color: #a32b20; margin: .3em 0; } .add { margin-top: .7em; }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr; } main { padding-top: 1.5em; } }
+</style>
+</head>
+<body><main>
+<header><p class="badge">Local demo · Fictional data</p><h1>ABC Management</h1><p>Find stock by resource name and track inventory levels.</p></header>
+<div class="layout">
+<section aria-labelledby="stock-heading">
+<h2 id="stock-heading">Stock on hand</h2>
+<form method="get" action="{% url 'inventory-home' %}">
+<label for="query">Search by name</label>
+<div class="search"><input id="query" name="q" value="{{ query }}" placeholder="e.g. Packing boxes" maxlength="45"><button>Search</button></div>
+</form>
+<table aria-label="Current stock levels">
+<thead><tr><th scope="col">Resource</th><th scope="col" class="num">In stock / max</th></tr></thead>
+<tbody>{% for resource in resources %}
+<tr><td><strong>{{ resource.resource_name }}</strong><span class="item-context">{{ resource.inventory.inventory_name }} · {{ resource.resource_type.type_name }}</span></td>
+<td class="num">{{ resource.current_number_of_resources }} / {{ resource.max_number_of_resources }}</td></tr>
+{% empty %}<tr><td colspan="2">No resources found.</td></tr>{% endfor %}</tbody>
+</table>
+</section>
+<section aria-labelledby="form-heading"><h2 id="form-heading">Add a resource</h2>
+<form method="post" action="{% url 'inventory-home' %}">{% csrf_token %}{{ form.as_p }}<button class="add">Add resource</button></form>
+</section></div></main></body></html>
