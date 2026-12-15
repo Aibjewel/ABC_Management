@@ -1,17 +1,10 @@
-# This is an auto-generated Django model module.
-# You'll have to do the following manually to clean this up:
-#   * Rearrange models' order
-#   * Make sure each model has one field with primary_key=True
-#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
-#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
-# Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
 
 
 class AbcResource(models.Model):
     abc_resource_id = models.AutoField(primary_key=True)
-    inventory_id = models.IntegerField()
-    resource_type_id = models.IntegerField()
+    inventory = models.ForeignKey("Inventory", on_delete=models.PROTECT, db_column="inventory_id")
+    resource_type = models.ForeignKey("ResourceType", on_delete=models.PROTECT, db_column="resource_type_id")
     resource_name = models.CharField(max_length=45)
     max_number_of_resources = models.BigIntegerField()
     current_number_of_resources = models.BigIntegerField()
@@ -22,7 +15,6 @@ class AbcResource(models.Model):
     is_deleted = models.IntegerField()
 
     class Meta:
-        managed = False
         db_table = 'abc_resource'
 
 
@@ -40,7 +32,6 @@ class Inventory(models.Model):
     is_deleted = models.IntegerField()
 
     class Meta:
-        managed = False
         db_table = 'inventory'
 
 class ResourceType(models.Model):
@@ -53,14 +44,4 @@ class ResourceType(models.Model):
     is_deleted = models.IntegerField()
 
     class Meta:
-        managed = False
         db_table = 'resource_type'
-
-class InventoryDDL(models.Model):
-    inventory_id = models.AutoField(primary_key=True)
-    inventory_name = models.CharField(max_length=45)
-
-    class Meta:
-        managed = False
-        db_table = 'InventoryDDL'
-

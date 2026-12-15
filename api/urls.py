@@ -1,16 +1,13 @@
-from django.urls import re_path as url
-from api import views
-from django.conf.urls.static import static
-from django.conf import settings
+from django.urls import path
 
-urlpatterns=[
-    url(r'^abcResource', views.abcResourceApi),
-    url(r'^abcResource/([0-9]+)$', views.abcResourceApi),
-    url(r'^inventory', views.inventoryApi),
-    # add new entry here for inventory_id and point to function in views.py
-    url(r'^inventory/([0-9]+)$', views.inventoryApi),
-    url(r'^inventoryDDLX', views.inventoryDDLApi),
-    url(r'^inventoryDDLX/([0-9]+)$', views.inventoryDDLApi),
-    url(r'^resourceType', views.resourceTypeApi),
-    url(r'^resourceType/([0-9]+)$', views.resourceTypeApi)
-    ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
+from . import views
+
+urlpatterns = [
+    path("abcResource/", views.resources, name="resource-list"),
+    path("abcResource/<int:pk>/", views.resources, name="resource-detail"),
+    path("inventory/", views.inventories, name="inventory-list"),
+    path("inventory/<int:pk>/", views.inventories, name="inventory-detail"),
+    path("inventoryDDLX/", views.inventories, name="inventory-dropdown"),
+    path("resourceType/", views.resource_types, name="resource-type-list"),
+    path("resourceType/<int:pk>/", views.resource_types, name="resource-type-detail"),
+]
